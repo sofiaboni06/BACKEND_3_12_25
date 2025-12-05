@@ -1,5 +1,5 @@
 const express = require('express');
-const cors = require('cors'); // <-- Importar CORS
+const cors = require('cors');
 const app = express();
 require('dotenv').config();
 
@@ -7,25 +7,27 @@ const alquilerR = require('./routes/alquilerroutes');
 const autosR = require('./routes/autosroutes');
 const clientesR = require('./routes/clienteroutes');
 
-// Definir el puerto con un valor predeterminado
 const PORT = process.env.PORT || 6000;
 
-// Middleware CORS para permitir Flutter Web y cualquier cliente
+// Middleware CORS
 app.use(cors({
-    origin: '*', // permite cualquier dominio, puedes reemplazar con el dominio de tu frontend
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization']
+  origin: '*', // Permite localhost y cualquier frontend. Cambia por tu dominio en producción.
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
-// Middleware para analizar JSON
+// Middleware para preflight requests
+app.options('*', cors());
+
+// Middleware para JSON
 app.use(express.json());
 
-// Prefijos para cada conjunto de rutas
+// Rutas
 app.use('/api/alquiler', alquilerR);
 app.use('/api/autos', autosR);
 app.use('/api/clientes', clientesR);
 
-// Iniciar el servidor
+// Iniciar servidor
 app.listen(PORT, () => {
-    console.log(`Servidor corriendo en el puerto ${PORT}`);
+  console.log(`Servidor corriendo en el puerto ${PORT}`);
 });
