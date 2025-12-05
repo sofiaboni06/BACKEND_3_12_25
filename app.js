@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const app = express();
 require('dotenv').config();
 
@@ -8,6 +9,15 @@ const clientesR = require('./routes/clienteroutes');
 
 // Definir el puerto con un valor predeterminado
 const PORT = process.env.PORT || 6000;
+
+// ---------------------------
+// HABILITAR CORS AQUÍ
+// ---------------------------
+app.use(cors({
+    origin: '*', // permite cualquier origen para pruebas
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 // Middleware para analizar JSON
 app.use(express.json());
