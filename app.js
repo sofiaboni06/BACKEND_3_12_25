@@ -1,5 +1,5 @@
 const express = require('express');
-const cors = require('cors');
+const cors = require('cors'); // <-- Importar CORS
 const app = express();
 require('dotenv').config();
 
@@ -10,12 +10,10 @@ const clientesR = require('./routes/clienteroutes');
 // Definir el puerto con un valor predeterminado
 const PORT = process.env.PORT || 6000;
 
-// ---------------------------
-// HABILITAR CORS AQUÍ
-// ---------------------------
+// Middleware CORS para permitir Flutter Web y cualquier cliente
 app.use(cors({
-    origin: '*', // permite cualquier origen para pruebas
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    origin: '*', // permite cualquier dominio, puedes reemplazar con el dominio de tu frontend
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
